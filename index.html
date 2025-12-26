@@ -1,0 +1,120 @@
+<html>
+<head>
+<title>bday check </title>
+<style>
+*{
+  box-sizing: border-box;
+  *{
+  font-family: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+  text-align: center;
+}
+
+body{
+  margin: 0;
+  height: 70vh;
+  background-color: lavenderblush;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main box */
+.box{
+  width: 50%;
+  padding: 36px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Heading */
+h1{
+  font-size: 40px;
+  margin-bottom: 26px;
+  color: #7c3aed;   /* soft lavender tone */
+  font-weight: 600;
+}
+
+/* Buttons */
+input[type="submit"]{
+  font-size: 20px;
+  padding: 11px 30px;
+  margin: 0 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: #a78bfa;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover{
+  background-color: #8b5cf6;
+}
+
+/* Result */
+#msg{
+  margin-top: 24px;
+  padding: 12px;
+  font-size: 22px;
+  border-radius: 8px;
+  background-color: #f5f3ff;
+  color: #4c1d95;
+  font-weight: 500;
+}
+</style>
+
+</head>
+<body>
+<br/>
+<div class="box">
+  <h1>Birthday Invite 🎂 </h1>
+
+  <form onsubmit="operation()">
+    <input type="submit" value="Add">
+    <input type="submit" value="Show">
+    <input type="submit" value="Remove">
+  </form>
+
+  <h2 id="msg"></h2>
+</div>
+<script>
+let friends=["sagar","kamal"];
+
+function operation()
+{
+event.preventDefault();
+let action=document.activeElement.value;
+let msg=document.getElementById("msg");
+
+if(action==="Add")
+{
+let n=prompt("Enter Name to be added ");
+if(n.trim()!=="")
+{
+friends.push(n);
+}
+}
+else if(action==="Remove")
+{
+let n=prompt("Enter naame to be removed");
+if (n.trim()!="")
+{
+let pos=friends.indexOf(n);
+if (pos!==-1)
+friends.splice(pos,1);
+else
+alert(n+ "not found");
+}
+}
+else if(action==="Show")
+{
+msg.innerHTML=friends;
+}
+}
+</script>
+</body>
+</html>
